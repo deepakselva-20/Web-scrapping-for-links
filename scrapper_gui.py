@@ -1,5 +1,4 @@
 #Deep Scan Scraper with “Extract Exact <a> Href and <span> from Subpages and parent link, with hybrid approach on full page keyword search if not found in <a> and <span> tag.”
-
 #Layer	Scope	Match Type	What It Captures
 #Parent <a>	Anchor text / href	parent-a	Direct link on parent page
 #Parent <span>	Visible inline text	parent-span	Non-link keyword
@@ -21,10 +20,7 @@ import re
 import os
 from datetime import datetime
 
-
-# ============================================================
 # POST-FILTER EXCLUSION HELPER
-# ============================================================
 
 def should_exclude_output(row, exclusion_keywords):
     """
@@ -37,10 +33,7 @@ def should_exclude_output(row, exclusion_keywords):
             return True
     return False
 
-
-# ============================================================
 # SUBPAGE SCAN
-# ============================================================
 
 def scan_sublink_for_keywords(session, subpage_url, keyword_patterns, timeout=10):
     results = []
@@ -75,10 +68,7 @@ def scan_sublink_for_keywords(session, subpage_url, keyword_patterns, timeout=10
 
     return results
 
-
-# ============================================================
 # PARENT PAGE + HYBRID DEEP SCAN
-# ============================================================
 
 def fetch_parent_and_deep_scan(session, parent_url, keywords,
                                timeout=10, max_sublinks=10, sub_workers=5):
@@ -155,10 +145,7 @@ def fetch_parent_and_deep_scan(session, parent_url, keywords,
 
     return rows, None
 
-
-# ============================================================
 # MAIN SCRAPER + EXCEL WRITER (POST-FILTER)
-# ============================================================
 
 def scrape_all_to_excel(input_file, keyword_file, exclusion_file,
                         output_file, progress_bar, status_label,
@@ -215,13 +202,13 @@ def scrape_all_to_excel(input_file, keyword_file, exclusion_file,
             progress_bar["value"] = i
             progress_bar.update()
 
-    # ================= POST-FILTER =================
+    # POST-FILTER EXCLUSION
     filtered_results = [
         row for row in results
         if not should_exclude_output(row, exclusion_keywords)
     ]
 
-    # ================= WRITE EXCEL =================
+    # WRITE OUTPUT TO EXCEL
     wb = openpyxl.Workbook()
     ws = wb.active
     ws.title = "Hybrid Scan Results"
@@ -263,9 +250,7 @@ def scrape_all_to_excel(input_file, keyword_file, exclusion_file,
     return time.time() - start
 
 
-# ============================================================
 # GUI
-# ============================================================
 
 def run_gui():
     root = tk.Tk()
